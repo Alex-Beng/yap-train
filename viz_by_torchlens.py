@@ -10,6 +10,7 @@ from mona.text import word_to_index, index_to_word
 model = Model2(len(word_to_index), in_channels=1)
 dummy_input = torch.rand(1, 1, 32, 384)
 
-model_history = tl.log_forward_pass(model, dummy_input, layers_to_save='all', vis_opt='unrolled')
+model_history = tl.trace(model, dummy_input)
+model_history.draw()
 print(model_history)
 
